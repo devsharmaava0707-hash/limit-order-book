@@ -1,0 +1,26 @@
+{"event":"ACK","order_id":1}
+{"state":"X","best_bid":100,"bid_qty":10,"best_ask":null,"ask_qty":0,"bids":[[100,10,1]],"asks":[]}
+{"event":"ACK","order_id":2}
+{"state":"X","best_bid":100,"bid_qty":30,"best_ask":null,"ask_qty":0,"bids":[[100,30,2]],"asks":[]}
+{"event":"ACK","order_id":3}
+{"state":"X","best_bid":100,"bid_qty":30,"best_ask":110,"ask_qty":30,"bids":[[100,30,2]],"asks":[[110,30,1]]}
+{"event":"MODIFY_ACK","order_id":1,"new_price":100,"new_qty":15}
+{"state":"X","best_bid":100,"bid_qty":35,"best_ask":110,"ask_qty":30,"bids":[[100,35,2]],"asks":[[110,30,1]]}
+{"event":"ACK","order_id":4}
+{"event":"TRADE","aggressor_id":4,"resting_id":2,"price":100,"qty":20,"ts":4}
+{"event":"FILLED","order_id":2}
+{"event":"TRADE","aggressor_id":4,"resting_id":1,"price":100,"qty":5,"ts":4}
+{"event":"FILLED","order_id":4}
+{"state":"X","best_bid":100,"bid_qty":10,"best_ask":110,"ask_qty":30,"bids":[[100,10,1]],"asks":[[110,30,1]]}
+{"event":"MODIFY_ACK","order_id":3,"new_price":105,"new_qty":30}
+{"state":"X","best_bid":100,"bid_qty":10,"best_ask":105,"ask_qty":30,"bids":[[100,10,1]],"asks":[[105,30,1]]}
+{"event":"MODIFY_ACK","order_id":3,"new_price":95,"new_qty":30}
+{"state":"X","best_bid":100,"bid_qty":10,"best_ask":95,"ask_qty":30,"bids":[[100,10,1]],"asks":[[95,30,1]]}
+{"event":"ACK","order_id":5}
+{"event":"TRADE","aggressor_id":5,"resting_id":3,"price":95,"qty":10,"ts":5}
+{"event":"FILLED","order_id":5}
+{"state":"X","best_bid":100,"bid_qty":10,"best_ask":95,"ask_qty":20,"bids":[[100,10,1]],"asks":[[95,20,1]]}
+{"event":"REJECT","order_id":999,"reason":"order not found"}
+{"state":"X","best_bid":100,"bid_qty":10,"best_ask":95,"ask_qty":20,"bids":[[100,10,1]],"asks":[[95,20,1]]}
+{"event":"REJECT","order_id":1,"reason":"invalid price"}
+{"state":"X","best_bid":100,"bid_qty":10,"best_ask":95,"ask_qty":20,"bids":[[100,10,1]],"asks":[[95,20,1]]}

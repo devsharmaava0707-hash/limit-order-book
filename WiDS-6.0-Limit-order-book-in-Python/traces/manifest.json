@@ -1,0 +1,74 @@
+[
+  {
+    "name": "t1_basic",
+    "csv": "t1_basic.csv",
+    "golden": "t1_basic.jsonl",
+    "stp": "NONE",
+    "tier": 1,
+    "description": "limit/market, FIFO, sweep, cancel, rejects, 2 symbols"
+  },
+  {
+    "name": "t1_fuzz_s1",
+    "csv": "t1_fuzz_s1.csv",
+    "golden": "t1_fuzz_s1.jsonl",
+    "stp": "NONE",
+    "tier": 1,
+    "description": "400 random limit/market/cancel"
+  },
+  {
+    "name": "t1_fuzz_s2",
+    "csv": "t1_fuzz_s2.csv",
+    "golden": "t1_fuzz_s2.jsonl",
+    "stp": "NONE",
+    "tier": 1,
+    "description": "2 symbols"
+  },
+  {
+    "name": "t2_fuzz_s3",
+    "csv": "t2_fuzz_s3.csv",
+    "golden": "t2_fuzz_s3.jsonl",
+    "stp": "NONE",
+    "tier": 2,
+    "description": "all types + modify"
+  },
+  {
+    "name": "t2_fuzz_s4",
+    "csv": "t2_fuzz_s4.csv",
+    "golden": "t2_fuzz_s4.jsonl",
+    "stp": "NONE",
+    "tier": 2,
+    "description": "all types + modify, 2 symbols"
+  },
+  {
+    "name": "t2_ioc_fok",
+    "csv": "t2_ioc_fok.csv",
+    "golden": "t2_ioc_fok.jsonl",
+    "stp": "NONE",
+    "tier": 2,
+    "description": "IOC partials, FOK all-or-nothing"
+  },
+  {
+    "name": "t2_modify",
+    "csv": "t2_modify.csv",
+    "golden": "t2_modify.jsonl",
+    "stp": "NONE",
+    "tier": 2,
+    "description": "modify loses priority, passive reprice"
+  },
+  {
+    "name": "t3_stp_newest",
+    "csv": "t3_stp.csv",
+    "golden": "t3_stp_newest.jsonl",
+    "stp": "CANCEL_NEWEST",
+    "tier": 3,
+    "description": "self-trade: cancel newest"
+  },
+  {
+    "name": "t3_newest_fok_atomic",
+    "csv": "t3_newest_fok_atomic.csv",
+    "golden": "t3_newest_fok_atomic.jsonl",
+    "stp": "CANCEL_NEWEST",
+    "tier": 3,
+    "description": "FOK must stop at first self-order; no partial execution"
+  }
+]
