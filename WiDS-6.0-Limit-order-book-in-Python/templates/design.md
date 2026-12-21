@@ -23,3 +23,6 @@ Week: 1
 ## What I would change and why
 
 For Week 1, I chose sorted Python lists because they are simple to implement and make retrieving the best bid and ask efficient. However, inserting and removing price levels requires shifting list elements, which becomes expensive when the number of price levels grows. For a larger, performance-critical order book, I would consider using a balanced tree or another ordered data structure to support more efficient price-level insertion and deletion. I would also benchmark alternative structures before choosing one.
+
+Research Question:::::: Does order-flow imbalance help predict short-term price movements beyond depth imbalance, and does its usefulness change under different market conditions, such as low liquidity, high volatility, and the presence of informed traders?
+

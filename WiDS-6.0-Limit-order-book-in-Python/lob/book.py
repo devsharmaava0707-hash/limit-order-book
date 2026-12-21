@@ -99,6 +99,29 @@ class Book:
         if order.id in self._order_index:
             sink.on_event(Reject(order.id,"duplicate order id"))
             return
+        if order.side == Side.BUY:
+            opposite_prices=self._ask_prices
+            opposite_levels=self._asks
+        else:
+            opposite_levels=self._bids
+            opposite_prices=self._bid_prices
+        if order.type==OrderType.FOK:
+            available_qty=0
+            for stored_prices in opposite_prices:
+                if order.side==Side.BUY:
+                    price=stored_prices
+                else:
+                    price=-stored_prices
+                if order.side==Side.BUY and price>order.price:
+                    break
+                if order.side==Side.SELL and price<order.price:
+                    break
+                available_qty+=opposite_levels[price]["total_qty"]
+                if available_qty>=order.qty:
+                    break
+            if available_qty<order.qty:
+                sink.on_event(Reject(order.id,"FOK not fillable"))
+                return
         sink.on_event(Ack(order.id))
         remaining_qty=order.qty
         traded_qty=0
@@ -225,7 +248,27 @@ class Book:
         Check order: not found -> Reject("order not found"); new_qty <= 0 ->
         Reject("invalid quantity"); new_price <= 0 -> Reject("invalid price").
         On success emit ModifyAck(id, new_price, new_qty). No other events."""
-        raise NotImplementedError("Tier 2: modify")
+        # raise NotImplementedError("Tier 2: modify")
+        if order_id not in self._order_index:
+            sink.on_event(Reject(order_id,"order not found"))
+            return
+        if new_qty <= 0:
+            sink.on_event(Reject(order_id,"invalid quantity"))
+            return
+        if new_price <= 0:
+            sink.on_event(Reject(order_id,"invalid price"))
+            return
+        side , old_price = self._order_index[order_id]
+        if side == Side.BUY:
+            order = self._bids[old_price]["orders"][order_id]
+        else:
+            order = self._asks[old_price]["orders"][order_id]
+        self._remove_order(order_id)
+        order.price = new_price
+        order.remaining = new_qty
+        self._add_order(order)
+        sink.on_event(ModifyAck(order_id,new_price,new_qty))
+        
 
     # ------------------------------------------------------------------ Optional Cancel Newest
     # When a nonzero incoming trader ID equals an eligible resting trader ID,
